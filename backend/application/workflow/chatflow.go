@@ -551,9 +551,10 @@ func (w *ApplicationService) OpenAPIChatFlowRun(ctx context.Context, req *workfl
 		userID         = apiKeyInfo.UserID
 		connectorID    int64
 		runtimeUserID  = func() *string {
-			if uID, ok := req.Ext["user_id"]; ok {
-				return ptr.Of(uID)
-			}
+			// if uID, ok := req.Ext["user_id"]; ok {
+			// 	return ptr.Of(uID)
+			// }
+			// 注释掉上面的代码，改为从header中获取user_id
 			return nil
 		}()
 	)
